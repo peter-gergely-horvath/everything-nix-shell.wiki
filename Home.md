@@ -18,7 +18,7 @@ browser cookie store.
 Substitute $THE_URL with your own Hadoop admin URL 
 
     curl -i --negotiate --cookie cookie.txt --cookie-jar cookie.txt -u : $THE_URL
-    awk '/hadoop.auth/{print gensub(/(["])?([^"]+)(["])?/, "\\2", "g", )}' cookie.txt
+    awk '/hadoop.auth/{print gensub(/(["])?([^"]+)(["])?/, "\\2", "g", $7)}' cookie.txt
 
 Add the output of awk to your browser session via Developer Tools as a cookie named `hadoop.auth`
 and refresh the page.
