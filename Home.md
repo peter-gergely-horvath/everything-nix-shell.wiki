@@ -5,7 +5,7 @@ This space is a summary of scripts, commands I found useful during my daily work
 
 
 
-## Extracting `hadoop.auth` cookie using curl:
+## Extracting `hadoop.auth` cookie using curl
 
 If you need to access a Hadoop admin interface (e.g. Oozie or Yarn Web UIs),
 and your desktop is in a different Kerberos realm than the Hadoop services,
@@ -19,3 +19,8 @@ Substitute $THE_URL with your own Hadoop admin URL
 
     curl -i --negotiate --cookie cookie.txt --cookie-jar cookie.txt -u : $THE_URL
     awk '/hadoop.auth/{print gensub(/(["])?([^"]+)(["])?/, "\\2", "g", )}' cookie.txt
+
+Add the output of awk to your browser session via Developer Tools as a cookie named `hadoop.auth`
+and refresh the page.
+
+
